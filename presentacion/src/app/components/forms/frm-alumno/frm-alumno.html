@@ -1,0 +1,135 @@
+<h2 mat-dialog-title class="py-5! text-center font-bold!">{{ titulo }}</h2>
+<mat-divider class="border-2"></mat-divider>
+<mat-dialog-content>
+  <form id="frmAlumno" [formRoot]="frmAlumno" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Usuario</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="ID Usuario (máx. 15)"
+        [formField]="frmAlumno.idUsuario"
+      />
+      @if (isEditing) {
+        <mat-hint>El ID de usuario no se puede modificar</mat-hint>
+      }
+      @if (frmAlumno.idUsuario().touched() && frmAlumno.idUsuario().invalid()) {
+        @for (error of frmAlumno.idUsuario().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Nombre completo (máx. 70)"
+        [formField]="frmAlumno.nombre"
+      />
+      @if (frmAlumno.nombre().touched() && frmAlumno.nombre().invalid()) {
+        @for (error of frmAlumno.nombre().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha de Ingreso</mat-label>
+      <input matInput type="date" [formField]="frmAlumno.fecha_Ingreso" />
+      @if (frmAlumno.fecha_Ingreso().touched() && frmAlumno.fecha_Ingreso().invalid()) {
+        @for (error of frmAlumno.fecha_Ingreso().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Carrera</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Carrera (máx. 25)"
+        [formField]="frmAlumno.carrera"
+      />
+      @if (frmAlumno.carrera().touched() && frmAlumno.carrera().invalid()) {
+        @for (error of frmAlumno.carrera().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Celular (opcional)</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Celular (máx. 10)"
+        [formField]="frmAlumno.celular"
+      />
+      @if (frmAlumno.celular().touched() && frmAlumno.celular().invalid()) {
+        @for (error of frmAlumno.celular().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Género (opcional)</mat-label>
+      <select matNativeControl [formField]="frmAlumno.genero">
+        <option value="">Sin especificar</option>
+        <option value="M">Masculino (M)</option>
+        <option value="F">Femenino (F)</option>
+      </select>
+      @if (frmAlumno.genero().touched() && frmAlumno.genero().invalid()) {
+        @for (error of frmAlumno.genero().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="md:col-span-2">
+      <mat-label>Correo</mat-label>
+      <input
+        matInput
+        type="email"
+        placeholder="correo@ejemplo (máx. 100)"
+        [formField]="frmAlumno.correo"
+      />
+      @if (frmAlumno.correo().touched() && frmAlumno.correo().invalid()) {
+        @for (error of frmAlumno.correo().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="md:col-span-2">
+      <mat-label>Dirección</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Dirección (máx. 255)"
+        [formField]="frmAlumno.direccion"
+      />
+      @if (frmAlumno.direccion().touched() && frmAlumno.direccion().invalid()) {
+        @for (error of frmAlumno.direccion().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-divider class="border-2"></mat-divider>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [mat-dialog-close]="false">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="submit"
+    form="frmAlumno"
+    [disabled]="frmAlumno().invalid()"
+  >
+    Guardar
+  </button>
+</mat-dialog-actions>

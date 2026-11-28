@@ -1,0 +1,19 @@
+<h2 mat-dialog-title class="flex! items-center gap-2">
+  <mat-icon>{{ data.icono }}</mat-icon>
+  @if (data.titulo) {
+    <span>{{ data.titulo }}</span>
+  }
+</h2>
+<mat-dialog-content>
+  <p>{{ data.texto }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if (data.textoCancelar) {
+    <button mat-raised-button [mat-dialog-close]="false">{{ data.textoCancelar }}</button>
+  }
+  @if (data.textoAceptar) {
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" cdkFocusInitial>
+      {{ data.textoAceptar }}
+    </button>
+  }
+</mat-dialog-actions>

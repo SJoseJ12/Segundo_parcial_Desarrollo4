@@ -1,0 +1,75 @@
+<h2 mat-dialog-title class="py-5! text-center font-bold!">{{ titulo }}</h2>
+<mat-divider class="border-2"></mat-divider>
+<mat-dialog-content>
+  <form id="frmAdmin" [formRoot]="frmAdmin" class="grid gap-4 pt-3">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Usuario</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="ID Usuario (máx. 15)"
+        [formField]="frmAdmin.idUsuario"
+      />
+      @if (isEditing) {
+        <mat-hint>El ID de usuario no se puede modificar</mat-hint>
+      }
+      @if (frmAdmin.idUsuario().touched() && frmAdmin.idUsuario().invalid()) {
+        @for (error of frmAdmin.idUsuario().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Nombre completo (máx. 70)"
+        [formField]="frmAdmin.nombre"
+      />
+      @if (frmAdmin.nombre().touched() && frmAdmin.nombre().invalid()) {
+        @for (error of frmAdmin.nombre().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Correo</mat-label>
+      <input
+        matInput
+        type="email"
+        placeholder="correo@ejemplo (máx. 100)"
+        [formField]="frmAdmin.correo"
+      />
+      @if (frmAdmin.correo().touched() && frmAdmin.correo().invalid()) {
+        @for (error of frmAdmin.correo().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Dirección</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="Dirección (máx. 255)"
+        [formField]="frmAdmin.direccion"
+      />
+      @if (frmAdmin.direccion().touched() && frmAdmin.direccion().invalid()) {
+        @for (error of frmAdmin.direccion().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-divider class="border-2"></mat-divider>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [mat-dialog-close]="false">Cancelar</button>
+  <button mat-flat-button color="primary" type="submit" form="frmAdmin" [disabled]="frmAdmin().invalid()">
+    Guardar
+  </button>
+</mat-dialog-actions>

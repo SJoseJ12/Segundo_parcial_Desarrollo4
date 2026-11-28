@@ -1,0 +1,56 @@
+<section class="flex">
+  <mat-toolbar class="header">
+    <button mat-icon-button class="botonMenu" (click)="sidenav.toggle()"
+      [matTooltip]="sidenav.opened ? 'Cerrar menú' : 'Abrir menú'" matTooltipPosition="right" [disabled]="!loggedIn()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <div class="me-4 flex items-center gap-2">
+      @if (loggedIn()) {
+      <span class="text-sm font-medium">{{ autService.userActualS().nombre }}</span>
+      }
+      <button mat-icon-button [matMenuTriggerFor]="menu" #menuTrigger class="botonMenu">
+        <mat-icon>person</mat-icon>
+      </button>
+    </div>
+    <mat-menu #menu="matMenu">
+      @if (!loggedIn()) {
+      <button mat-menu-item [routerLink]="['/login']">Iniciar sesión</button>
+      } @else {
+      <button mat-menu-item (click)="logout()">Cerrar sesión</button>
+      }
+    </mat-menu>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="container">
+    <mat-sidenav #sidenav mode="side" class="sidenav" [opened]="loggedIn()">
+      <mat-nav-list>
+        <mat-list-item class="bg-amber-500 font-semibold">
+          {{ autService.userActualS().nombre || 'Sistema Parcial 2' }}
+        </mat-list-item>
+        <hr />
+        @for (item of menuItems; track item.route) {
+        <a mat-list-item [routerLink]="item.route">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+        }
+        @if (loggedIn()) {
+        <hr />
+        <a mat-list-item (click)="logout()" class="cursor-pointer">
+          <mat-icon matListItemIcon>logout</mat-icon>
+          <span matListItemTitle>Cerrar sesión</span>
+        </a>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content class="p-4">
+      <router-outlet />
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <mat-toolbar class="footer">
+    <span class="font-bold! text-[0.65rem]!">
+      @2026 Parcial 2 - Desarrollo de Software IV. Todos los derechos reservados
+    </span>
+  </mat-toolbar>
+</section>
